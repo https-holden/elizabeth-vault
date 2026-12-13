@@ -1,0 +1,45 @@
+filters:
+  and:
+    - note.categories.contains(link("Episodes"))
+    - note.type != "hub"
+    - '!file.name.contains("Template")'
+properties:
+  note.episode:
+    displayName: "#"
+  file.name:
+    displayName: Episode
+  note.date:
+    displayName: Date
+  note.status:
+    displayName: Status
+  note.topics:
+    displayName: Topics
+  note.wiki-entries:
+    displayName: Wiki Entries
+  note.summary:
+    displayName: Summary
+views:
+  - type: table
+    name: All episodes
+    order:
+      - episode
+      - file.name
+      - date
+      - topics
+      - status
+    sort:
+      - property: episode
+        direction: DESC
+      - property: date
+        direction: DESC
+  - type: table
+    name: Published
+    filters:
+      and:
+        - status == "published"
+    order:
+      - episode
+      - file.name
+      - date
+      - wiki-entries
+      - summary

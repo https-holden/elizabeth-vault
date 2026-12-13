@@ -1,0 +1,142 @@
+filters:
+  and:
+    - note.categories.contains(link("Wiki"))
+    - note.type != "hub"
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Name
+  note.type:
+    displayName: Type
+  note.status:
+    displayName: Status
+  note.intentions:
+    displayName: Intentions
+  note.correspondences:
+    displayName: Correspondences
+  note.element:
+    displayName: Element
+  note.moon-phase:
+    displayName: Moon Phase
+  note.summary:
+    displayName: Summary
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - type
+      - intentions
+      - correspondences
+      - status
+    sort:
+      - property: type
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Recent
+    order:
+      - file.name
+      - type
+      - intentions
+      - status
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 5
+  - type: table
+    name: Herbs
+    filters:
+      and:
+        - list(type).contains("Herb")
+    order:
+      - file.name
+      - intentions
+      - energetics
+      - correspondences
+      - status
+  - type: table
+    name: Crystals
+    filters:
+      and:
+        - list(type).contains("Crystal")
+    order:
+      - file.name
+      - intentions
+      - element
+      - correspondences
+      - status
+  - type: table
+    name: Moon & Astrology
+    filters:
+      or:
+        - list(type).contains("Moon Phase")
+        - list(type).contains("Astrology")
+    order:
+      - file.name
+      - type
+      - intentions
+      - correspondences
+      - status
+  - type: table
+    name: Tarot
+    filters:
+      and:
+        - list(type).contains("Tarot")
+    order:
+      - file.name
+      - element
+      - correspondences
+      - summary
+      - status
+  - type: table
+    name: Remedies & Practices
+    filters:
+      or:
+        - list(type).contains("Remedy")
+        - list(type).contains("Practice")
+    order:
+      - file.name
+      - type
+      - intentions
+      - correspondences
+      - status
+  - type: table
+    name: Practitioners
+    filters:
+      and:
+        - list(type).contains("Practitioner")
+    order:
+      - file.name
+      - summary
+      - status
+  - type: table
+    name: Drafts to review
+    filters:
+      and:
+        - status != "verified"
+    order:
+      - file.name
+      - type
+      - summary
+      - status
+  - type: table
+    name: Verified for website
+    filters:
+      and:
+        - status == "verified"
+    order:
+      - file.name
+      - type
+      - intentions
+      - summary
+  - type: table
+    name: Linked here
+    filters:
+      and:
+        - file.hasLink(this.file)
+    order:
+      - file.name
+      - type
+      - status

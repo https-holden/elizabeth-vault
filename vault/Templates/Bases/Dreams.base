@@ -1,0 +1,55 @@
+filters:
+  and:
+    - note.type == "dream"
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Dream
+  note.date:
+    displayName: Date
+  note.mood:
+    displayName: Mood
+  note.symbols:
+    displayName: Symbols
+  note.themes:
+    displayName: Themes
+  note.summary:
+    displayName: Summary
+views:
+  - type: table
+    name: Recent
+    order:
+      - file.name
+      - date
+      - symbols
+      - summary
+    sort:
+      - property: date
+        direction: DESC
+    limit: 5
+  - type: table
+    name: All dreams
+    order:
+      - file.name
+      - date
+      - mood
+      - symbols
+      - themes
+      - summary
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: This month
+    filters:
+      and:
+        - date > now() - "31d"
+    order:
+      - file.name
+      - date
+      - symbols
+      - themes
+      - summary
+    sort:
+      - property: date
+        direction: DESC

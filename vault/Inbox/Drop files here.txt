@@ -1,0 +1,10 @@
+Drop anything you want Claude to bring into your vault right here:
+- Voice memos from your phone (.m4a, .mp3, .wav) - waking dream memos, plant notes, or a podcast recording if Granola wasn't running
+- Granola transcripts or exported call notes
+- Apple Notes exports, Word docs, Google Docs, PDFs or articles
+- Old dream journals or morning pages
+
+Then open Claude in your vault folder and type:
+/harvest-inbox
+
+Obsidian hides this Inbox folder on purpose so clutter never piles up in your sidebar. Claude will show you a numbered plan first, keep your original files safe, keep dreams and journals strictly private, and empty Inbox when done.
